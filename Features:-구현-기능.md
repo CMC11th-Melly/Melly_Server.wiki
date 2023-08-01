@@ -3,8 +3,8 @@
 ### 공통 사항
 - User Role은 USER와 ADMIN 총 2가지가 존재한다.
 - 인증 방식은 Stateless한 서버 구축을 위해 JWT 기반 인증을 사용하고, 인증을 위한 Access Token과 재발급을 위한 Refresh Token을 사용한다.
-- Refresh Token은 Redis 서버에 저장한다. Refresh Token의 유효시간 만큼 Redis의 TTL 설정.
-- JWT의 재발급 방식은 공격자에 의한 토큰 탈취에 대비하여 Refresh Token Rotation을 사용한다. Access Token 유효기간은 30분, Refresh Token은 31분으로 설정
+- Refresh Token은 Redis 서버에 저장하고 Refresh Token의 유효시간 만큼 Redis의 TTL을 설정한다.
+- JWT의 재발급 방식은 공격자에 의한 토큰 탈취에 대비하여 Refresh Token Rotation을 사용한다. Access Token 유효기간은 2시간, Refresh Token은 2주로 설정한다.
  
 ### 이메일 기반 회원가입
 - 이메일, 비밀번호, 닉네임, 연령대, 성별을 입력받는다.
