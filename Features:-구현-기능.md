@@ -1,5 +1,5 @@
 ## 🌟 Melly Features
-### 📌 Auth
+## 📌 Auth
 ### 공통 사항
 - User Role은 USER와 ADMIN 총 2가지가 존재한다.
 - 인증 방식은 Stateless한 서버 구축을 위해 JWT 기반 인증을 사용하고, 인증을 위한 Access Token과 재발급을 위한 Refresh Token을 사용한다.
