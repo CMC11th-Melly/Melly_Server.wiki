@@ -92,3 +92,7 @@
   - 사용자는 좌표 기반으로 장소 검색 후, Scrap 할 수 있다.
 - **Scrap 삭제**
   - 사용자는 좌표 기반으로 장소 검색 후, Scrap 삭제할 수 있다.
+---
+## 👊 대표 기능
+
+![장소 기반으로 메모리를 작성합니다 (1)](https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/74bea5bf-388d-42bb-b62d-7697fef8cabb)
