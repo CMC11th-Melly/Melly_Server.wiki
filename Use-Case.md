@@ -1,4 +1,4 @@
-## 🌟 Melly Features
+## 🌟 Melly Use Case
 ## ✅ Auth
 ### 공통 사항
 1.  User Role은 USER와 ADMIN 총 2가지가 존재한다.
