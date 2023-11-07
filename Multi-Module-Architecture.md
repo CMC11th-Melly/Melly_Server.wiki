@@ -1,3 +1,13 @@
-
-
 ![제목을 입력해주세요_-001](https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/34fc9947-a4cf-4c3d-bfc3-aedb597499b9)
+
+프로젝트를 구성하는 각각의 기능들을 멀티 모듈 기반으로 분리함으로써 같은 기능에 포함되는 라이브러리 의존성간의 응집성을 높이고 모듈별로 독립적인 확장을 해나갈 수 있습니다.
+```bash
+├── client:client-auth            # OAuth 리소스 서버와 통신하는 Client 모듈 (현재 OpenFeign 의존성 사용)
+├── core:core-api                 # 모바일 클라이언트와 통신하는 API 모듈    
+├── storage:db-core               # MySQL 기반의 저장소 모듈
+├── storage:db-redis              # Redis 기반의 인메모리 저장소 모듈
+├── infra:file                    # 파일 저장소 모듈 (현재 S3 의존성 사용)     
+├── infra:mail                    # 메일 서비스 모듈 (현재 Java Mail 의존성 사용)
+├── infra:notification            # 알림 서비스 모듈 (현재 FCM 의존성 사용) 
+└── support:logging               # 로깅 모듈          
+```
