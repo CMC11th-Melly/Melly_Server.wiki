@@ -19,13 +19,16 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
 
 
 ### 📋 Wiki 목차
-- [Use Case](https://github.com/CMC11th-Melly/Melly_Server/wiki/Use-Case)
-- [ERD](https://github.com/CMC11th-Melly/Melly_Server/wiki/ERD)
-- [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
-- [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
-- [OOP Design](https://github.com/CMC11th-Melly/Melly_Server/wiki/OOP-Design)
+- 개요
+  - [Use Case](https://github.com/CMC11th-Melly/Melly_Server/wiki/Use-Case)
+  - [ERD](https://github.com/CMC11th-Melly/Melly_Server/wiki/ERD)
+  - [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
+  - [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
+- 이력서 기반
+  - [Cache Management](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
+  - [Cursor Paging](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cursor-Paging)
+  - [Lock](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
+  - [Test Optimization](https://github.com/CMC11th-Melly/Melly_Server/wiki/Test-Optimization)
 - [Domain Driven Design](https://github.com/CMC11th-Melly/Melly_Server/wiki/Domain-Driven-Design)
-- [Cache Management](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
 - [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
-- [Test Optimization](https://github.com/CMC11th-Melly/Melly_Server/wiki/Test-Optimization)
 - [Technical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
