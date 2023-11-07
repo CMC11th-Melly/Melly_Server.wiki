@@ -15,7 +15,7 @@
 **5. SOLID 원칙 기반의 객체지향 설계** 🔗 Link
 <br>
 <br>
-**6. Test Fixtures를 사용한 테스트 가독성 확보** 🔗 Link
+**6. Test Fixtures를 사용한 테스트 가독성 개선** 🔗 Link
 
 
 
