@@ -1,4 +1,5 @@
-![제목을 입력해주세요_-001](https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/34fc9947-a4cf-4c3d-bfc3-aedb597499b9)
+
+<img width="633" alt="스크린샷 2023-11-07 오후 7 37 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/3b509f07-e7f4-4553-b81b-9a38638490af">
 
 프로젝트를 구성하는 각각의 기능들을 멀티 모듈 기반으로 분리함으로써 같은 기능에 포함되는 라이브러리 의존성간의 응집성을 높이고 모듈별로 독립적인 확장을 해나갈 수 있습니다.
 ```bash
