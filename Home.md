@@ -29,6 +29,5 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [Cursor Paging](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cursor-Paging)
   - [Lock](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
   - [Test Optimization](https://github.com/CMC11th-Melly/Melly_Server/wiki/Test-Optimization)
-- [Domain Driven Design](https://github.com/CMC11th-Melly/Melly_Server/wiki/Domain-Driven-Design)
 - [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
 - [Technical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
