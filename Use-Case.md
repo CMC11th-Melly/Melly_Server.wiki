@@ -1,4 +1,4 @@
-## Auth
+## ✅ Auth
 
 ### 이메일 기반 회원가입
    - 이메일, 비밀번호, 닉네임, 연령대, 성별을 입력받습니다.
@@ -21,7 +21,7 @@
    - 로그아웃을 진행하면 Access Token 레디스 서버에 블랙리스트로 저장합니다. Access Token의 잔여 유효시간 만큼 레디스의 TTL을 설정하고, Refresh Token을 제거합니다.
    - 탈퇴는 로그아웃과 과정이 동일합니다.
 
-## User
+## ✅ User
 ### User 중요 사항
 1. User는 Redis를 이용한 캐싱 기능을 제공합니다.
 2. User의 프로필 이미지는 AWS S3에 저장하고, 프로필 이미지 활용시 AWS Lambda@Edge를 사용해 이미지를 리사이징한 후 CloudFront에 캐싱합니다.
@@ -34,7 +34,7 @@
    - User가 속해있는 그룹 목록 조회
    - User가 스크랩한 장소의 개수를 스크랩 타입별로 조회
 
-## Group
+## ✅ Group
 
 - Group 생성
 - Group 참여
@@ -43,7 +43,7 @@
 - Group 탈퇴
 - Group 삭제
 
-## Comment
+## ✅ Comment
 ### Comment 중요 사항
 1. Comment를 작성하면 메모리 작성자에게 FCM 알림을 전송합니다.
 2. Comment에 좋아요를 누르면 Comment 작성자에게 FCM 알림을 전송합니다.
@@ -68,7 +68,7 @@
 - Memory 수정
 - Memory 삭제
 
-## Scrap
+## ✅ Scrap
 - Scrap 생성
   - 스크랩하려는 장소 정보가 DB에 없다면 AOP 기반으로 요청으로 전달된 좌표 정보를 사용해 DB에 장소 정보를 저장합니다.
 - Scrap 삭제
