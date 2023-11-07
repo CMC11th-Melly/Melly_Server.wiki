@@ -3,7 +3,7 @@
 ### ✅ Overview
 
 ### ✅ 설정한 값과 근거
-Redis는 **redis.conf**라는 설정 파일을 통해 **메모리 관리**, **백업** 등을 설정할 수 있습니다. 현재 Melly의 Redis에 설정된 주요 설정입니다.
+Redis는 redis.conf라는 설정 파일을 통해 **메모리 관리**, **백업** 등을 설정할 수 있습니다. 현재 Melly의 Redis에 설정된 주요 설정입니다.
 
 - max-memory : 700MB **(default: 0)**
 - maxmemory-policy : allkeys-lru **(default: noeviction)**
