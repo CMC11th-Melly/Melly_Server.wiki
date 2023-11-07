@@ -24,4 +24,5 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
 - [ERD](https://github.com/CMC11th-Melly/Melly_Server/wiki/ERD)
 - [Use Case](https://github.com/CMC11th-Melly/Melly_Server/wiki/Use-Case)
 - [Cache Management](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
+- [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
 - [Technical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
