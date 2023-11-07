@@ -57,7 +57,7 @@
 - Comment 좋아요
   - Comment 좋아요를 누르면 Comment 작성자에게 FCM 알림을 전송합니다.
 
-## Memory
+## ✅ Memory
 
 - Memory 조회
   - 로그인한 사용자가 작성한 메모리 리스트를 조회할 수 있습니다.
