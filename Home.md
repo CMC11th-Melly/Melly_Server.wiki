@@ -21,6 +21,6 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
 ### 📋 Wiki 목차
 - [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
 - [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
-- ERD
+- [ERD](https://github.com/CMC11th-Melly/Melly_Server/wiki/ERD)
 - [Use Case](https://github.com/CMC11th-Melly/Melly_Server/wiki/Use-Case)
 - [Technical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
