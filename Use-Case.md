@@ -1,4 +1,3 @@
-## 🌟 Melly Use Case
 ## Auth
 
 ### 이메일 기반 회원가입
