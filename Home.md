@@ -1,3 +1,11 @@
+<p align="center">
+<img src="https://user-images.githubusercontent.com/82302520/201555435-61b2b766-3b0b-4aa3-81c2-a185dccd5e2b.png"  width="150" height="150"></p>
+<br>
+
+코로나가 끝나갈 시점, 사람들이 다시 집 밖으로 나와 추억을 쌓기 위해 지인들과 맛집, 전시회 등 여러 장소를 방문하기 시작했습니다. 사람들은 사진이나 글을 통해 추억을 기록합니다. 저희는 설문조사를 통해 많은 사람들이 사진을 단순히 핸드폰 갤러리에 보관해서 관리가 어렵다거나, 인스타 같은 모두가 볼 수 있는 플랫폼에 올리기는 꺼린다는 결과를 도출했습니다. 따라서 저희는 **사람들이 방문한 장소**를 기반으로 추억을 남기고, 유저가 원한다면 가족이나 친구처럼 **가까운 그룹과만 추억을 공유**할 수 있는 **장소 기반 추억 공유 서비스 Melly**를 제작했습니다.
+
+
+
 ## Wiki 목록
 - [Use Case](https://github.com/CMC11th-Melly/Melly_Server/wiki/Use-Case)
 - [Technical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
