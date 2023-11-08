@@ -27,9 +27,10 @@
 
 - 성능 개선 없이 로그인 성능 테스트를 진행했을때의 TPS
 
-![스크린샷 2023-08-04 오후 4.20.59.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d8be7b21-4f9a-4bf7-b8a4-7d75de8d84f6/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-04_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_4.20.59.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 4 20 59" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/5f0e41f1-fbab-4bc1-a543-4e891a9e9e16">
 
-![스크린샷 2023-08-04 오후 4.21.24.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d0a54866-ad04-47eb-a88c-f29c1b2624ea/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-04_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_4.21.24.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 4 21 24" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/1177ad4e-9e82-43d9-9fd2-8187e4970287">
+
 
 TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리하다가 **Nginx의 timeout 시간인 60초**부터 **504 Error**가 발생하면서 로그인이 실패하는걸 알 수 있습니다. 
 
@@ -82,9 +83,10 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 
 - 성능 개선 후 테스트를 진행했을때 TPS
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a8e3cfdc-d79f-4a8b-9e9a-876d2c870e24/Untitled.png)
+<img width="800" alt="ㄴㅇㄹㄴ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/18d74e21-987b-4ef9-9807-ccbc6bf46973">
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/85ce6828-3039-4483-83e7-0649e380909f/Untitled.png)
+<img width="800" alt="ㄹㅇㄹㅇㄴㄹ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4e679db0-9248-49ce-98ce-7dec99606b37">
+
 
 성능 개선 전과 동일한 세팅으로 테스트를 진행했을때, **에러율 0%**와 **58 TPS**를 달성한 것을 알 수 있습니다. 즉, 성능 개선 작업을 통해 **TPS를 7배 상승** 시키는 결과를 얻었습니다. 
 
