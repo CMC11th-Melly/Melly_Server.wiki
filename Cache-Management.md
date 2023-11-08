@@ -37,9 +37,7 @@ Redis는 redis.conf라는 설정 파일을 통해 **메모리 관리**, **백업
 
 Melly 서비스 내에 캐시를 적용한 부분이 많지만, 대표적인 케이스로 **스크랩한 장소의 개수를 카운트 하는 기능**을 가져왔습니다.
 
-<figure class="half">
 <img src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/09136c54-04c5-4b9b-bd1a-6797991e42f3">
-<div>
 
 **기능명**
 
@@ -59,8 +57,6 @@ GROUP BY tps.scrap_type;
 - 사용자 패턴을 생각했을때 장소를 스크랩해서 캐시 Eviction이 일어나는 경우가 자주 일어나지 않을 것이라 판단함
 - **다른 사용자의 행위로 인해** 캐시가 Eviction되는 경우는 없기에 캐시를 적용하기에 적합하다고 판단함
 
-</div>
-</figure>
 
 
 
@@ -91,8 +87,8 @@ GROUP BY tps.scrap_type;
 ### 성능 개선 전 결과
 
 - 성능 개선 없이 스크랩 조회 성능 테스트를 진행했을때의 TPS
-<img width="1107" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/eba8ab82-8f62-4682-8268-67e3aae8342f">
-<img width="1125" alt="스크린샷 2023-08-04 오후 10 56 24" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/c9bd01d8-0818-4e6c-87ec-81242067b83a">
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/eba8ab82-8f62-4682-8268-67e3aae8342f">
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 24" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/c9bd01d8-0818-4e6c-87ec-81242067b83a">
 
 EC2 t2.micro 인스턴스의 **저사양 한계**로 커버링 인덱스를 적용했음에도 **14 TPS** 정도의 성능이 나오는걸 알 수 있습니다. 현재 상황에서 최대한 성능을 이끌어내기 위해서는 DB 접근을 최소화해서 **디스크 I/O를 최소화**해야 합니다. 따라서 해당 로직에 **캐시을 적용**해야 한다고 판단했습니다.
 
@@ -111,8 +107,8 @@ public List<PlaceScrapCountResponseDto> countByPlaceScrapType(Long userId) {
 ### 성능 개선 효과
 
 **성능 개선 후 스크랩 조회 성능 테스트를 진행했을때의 TPS**
-<img width="1102" alt="스크린샷 2023-08-04 오후 11 04 47" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/2601a07b-86a2-4d2a-b96a-1eaa26d1598b">
+<img width="800" alt="스크린샷 2023-08-04 오후 11 04 47" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/2601a07b-86a2-4d2a-b96a-1eaa26d1598b">
 
-<img width="1127" alt="스크린샷 2023-08-04 오후 11 05 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/8986d1c5-c232-4fd9-bf33-278dd561dbb1">
+<img width="800" alt="스크린샷 2023-08-04 오후 11 05 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/8986d1c5-c232-4fd9-bf33-278dd561dbb1">
 
 캐시 적용 후, **98 TPS**까지 성능이 향상된 것을 알 수 있습니다. 캐시 적용 전과 비교해서 **약 7배의 조회 성능 개선**을 이뤄냈습니다.
