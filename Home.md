@@ -30,4 +30,5 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [Distributed Lock](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
   - [Performance Tuning](https://github.com/CMC11th-Melly/Melly_Server/wiki/Peformance-Tuning)
   - [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
-
+- 기타 고민 사항
+  - [객체지향 Design](https://github.com/CMC11th-Melly/Melly_Server/wiki/OOP-Design)
