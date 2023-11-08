@@ -10,7 +10,7 @@ Offset 기반 페이징은 **구현이 간단하다**는 장점이 있고 주로
 
 ### **Cursor** 페이징 적용이 필요한 기능
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b2f4c6a8-bfaa-4b2f-a5c1-ead258dd6354/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_1.04.23.png">
+<img width="250" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/f96683db-8e69-451e-8715-2c98d898e7ce">
 
 ### 기능명
 
@@ -55,13 +55,11 @@ LIMIT 10
 
 - No-Offset 적용 직후 실행 계획
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2332aefa-cc67-4911-961e-3813e79a993d/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.00.39.png">
-
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/00457d6d-ad84-41c7-90f6-ea74625e476c">
 
 
 - 페이징 쿼리를 실행했을때 소요 시간
-
-![스크린샷 2023-08-05 오전 1.01.09.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0135b26f-8349-4fbf-8e13-aa1f8ff0e9c1/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_1.01.09.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/bb60ef22-bbac-488f-95d2-bd163e2a12e9">
 
 해당 문제를 분석 결과 **정렬 기능을 쿼리에서 제외**하면 최적의 성능이 확보되는걸 확인했고, 한번에 조회하는 데이터가 10개라는 적은 숫자임을 고려하여 **어플리케이션 단에서 직접 정렬을 수행**하기로 결정했습니다.
 
@@ -71,7 +69,7 @@ LIMIT 10
 
 ```java
  public Slice<MemoryResponseDto> searchMemoryUserCreatedForMyPage(Long lastId, 
-																									                Pageable pageable, 
+																									      Pageable pageable, 
 																									                Long userId, 
 																										              GroupType groupType) {
 
@@ -104,27 +102,28 @@ LIMIT 10
 ```
 
 - 쿼리에서 정렬 삭제 후 실행 계획
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/ac231da0-68cc-4a62-9db7-80265bc95970">
 
-![스크린샷 2023-08-05 오전 10.40.11.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fa27a887-70a2-4b5b-88de-2333744f4e50/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.40.11.png)
 
 Group 테이블의 경우 **인덱스 풀스캔**, Memory 테이블의 경우 **레인지 스캔**이 발생하는걸 알 수 있습니다. 또한 Group 테이블 조회 시 **Using Temporary**와 **Using Filesort**가 제거된 것을 알 수 있습니다.
 
 - 쿼리에서 정렬 삭제 후 쿼리 시간
 
-![스크린샷 2023-08-05 오전 11.10.05.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1f0a104f-4b11-45fb-9fba-4abcfe4534d4/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_11.10.05.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/b9efb93e-023f-45bb-9edd-cbde14e28380">
+
 
 정렬 기능을 삭제한뒤 쿼리 시간이 확연히 단축된 것을 알 수 있습니다.
 
 - 성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 20번)
 
-![스크린샷 2023-08-05 오전 10.35.40.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7005af9c-e388-4b8d-9d4c-ed66dc06cf41/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.35.40.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4b035894-a0c5-4128-a669-12348e7fd823">
 
-![스크린샷 2023-08-05 오전 10.35.31.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f5861883-e2ba-4d92-b79d-8853408b111c/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.35.31.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/dedd008c-d62b-48b9-aa08-db047cec0d83">
 
 - 성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 989999번)
 
-![스크린샷 2023-08-05 오전 10.31.17.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/091ed2cb-8d66-462c-94cb-1e84f56807b3/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.31.17.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/a174e1ce-ebcd-4fea-8383-3b5b5417a253">
 
-![스크린샷 2023-08-05 오전 10.31.06.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/18cf2f03-918d-4afe-990e-f467166b7f41/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-08-05_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_10.31.06.png)
+<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/3fcb6cc7-4c1c-464a-a003-920160d32e71">
 
 테스트 결과 데이터셋 처음과 마지막 모두에서 **130 TPS** 정도의 비슷한 성능을 이끌어낸 것을 알 수 있습니다. DB 쿼리에서 해결이 되지 않는다면 어플리케이션의 도움을 받는것도 좋은 방법이 될 수 있으므로 **다방면으로 해결방안을 찾아야 한다는걸** 느낄 수 있었습니다.
