@@ -24,14 +24,14 @@ Melly 서비스는 소규모 그룹의 추억 공유를 선호하고, 차후 그
 ### ✅ 문제가 발생하는 코드
 
 ```java
-@Transactional
+    @Transactional
     public void participateToGroup(final Long userId, final Long groupId) {
 
         User user = userRepository.getById(userId);
         UserGroup userGroup = groupRepository.getById(groupId);
         Integer particiatedUserCount = groupAndUserRepository.countUserParticipatedInGroup(groupId);
 
-        if (particiatedUserCount > 9) {
+        if (particiatedUserCount > 9) { // 문제가 발생 가능한 조건문입니다
             throw new BusinessException(ErrorCode.PARTICIPATE_GROUP_NOT_POSSIBLE);
         }
 
