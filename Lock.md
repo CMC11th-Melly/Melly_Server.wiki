@@ -2,7 +2,8 @@
 
 ### ✅ 서비스 내 동시성 문제 해결이 필요한 부분
 
-<img width="265" alt="스크린샷 2023-08-05 오후 9 26 22" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/69ddfeb0-7d11-423e-afd6-f87d5a38f93a">
+<img width="234" alt="스크린샷 2023-11-08 오후 12 05 53" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/52070c01-f06d-4e76-9ebd-535e85a775b4">
+
 
 ### 기능명
 
