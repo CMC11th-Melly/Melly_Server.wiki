@@ -37,14 +37,15 @@ Redis는 redis.conf라는 설정 파일을 통해 **메모리 관리**, **백업
 
 Melly 서비스 내에 캐시를 적용한 부분이 많지만, 대표적인 케이스로 **스크랩한 장소의 개수를 카운트 하는 기능**을 가져왔습니다.
 
-![캐시](https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/09136c54-04c5-4b9b-bd1a-6797991e42f3)
+<figure class="half">
+<img src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/09136c54-04c5-4b9b-bd1a-6797991e42f3">
+<div>
 
-
-### 기능명
+**기능명**
 
 - 마이페이지에서 스크랩 타입별로 장소 개수를 조회하는 기능
 
-### 사용된 쿼리
+**사용된 쿼리**
 
 ```sql
 SELECT tps.scrap_type , count(tps.id)
@@ -53,14 +54,19 @@ WHERE tps.user_id = 30
 GROUP BY tps.scrap_type;
 ```
 
-### 사용된 인덱스
-
-- user_id_scrap_type_index **(user_id, scrap_type)**
-
-### 캐시 적용 근거
+**캐시 적용 근거**
 
 - 사용자 패턴을 생각했을때 장소를 스크랩해서 캐시 Eviction이 일어나는 경우가 자주 일어나지 않을 것이라 판단함
 - **다른 사용자의 행위로 인해** 캐시가 Eviction되는 경우는 없기에 캐시를 적용하기에 적합하다고 판단함
+
+</div>
+</figure>
+
+
+
+
+
+
 
 ### 테스트 환경
 
@@ -79,8 +85,8 @@ GROUP BY tps.scrap_type;
 
 **테스트 시나리오**
 
-- 동시 접속자 : 1초동안 500명
-- 반복 횟수 : 2번
+> - 동시 접속자 : 1초동안 500명
+> - 반복 횟수 : 2번
 
 ### 성능 개선 전 결과
 
@@ -109,6 +115,4 @@ public List<PlaceScrapCountResponseDto> countByPlaceScrapType(Long userId) {
 
 <img width="1127" alt="스크린샷 2023-08-04 오후 11 05 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/8986d1c5-c232-4fd9-bf33-278dd561dbb1">
 
-캐시 적용 후, **98 TPS**까지 성능이 향상된 것을 알 수 
-
-있습니다. 캐시 적용 전과 비교해서 **약 7배의 조회 성능 개선**을 이뤄냈습니다.
+캐시 적용 후, **98 TPS**까지 성능이 향상된 것을 알 수 있습니다. 캐시 적용 전과 비교해서 **약 7배의 조회 성능 개선**을 이뤄냈습니다.
