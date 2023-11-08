@@ -92,21 +92,10 @@ GROUP BY tps.scrap_type;
 
 EC2 t2.micro 인스턴스의 **저사양 한계**로 커버링 인덱스를 적용했음에도 **14 TPS** 정도의 성능이 나오는걸 알 수 있습니다. 현재 상황에서 최대한 성능을 이끌어내기 위해서는 DB 접근을 최소화해서 **디스크 I/O를 최소화**해야 합니다. 따라서 해당 로직에 **캐시을 적용**해야 한다고 판단했습니다.
 
-**프로젝트에 Redis 기반 캐시 적용**
-
-```java
-@Cacheable(value = "scrap-count:user-id", key = "#userId")
-@Transactional(readOnly = true)
-public List<PlaceScrapCountResponseDto> countByPlaceScrapType(Long userId) {
-
-   User user = authenticatedUserChecker.checkAuthenticatedUserExist(userId);
-   return placeScrapQueryRepository.getScrapedPlaceGrouping(user.getId());
-}
-```
 
 ### 성능 개선 효과
 
-- **성능 개선 후 스크랩 조회 성능 테스트를 진행했을때의 TPS**
+- **캐시 적용 후 스크랩 조회 성능 테스트를 진행했을때의 TPS**
 <img width="800" alt="스크린샷 2023-08-04 오후 11 04 47" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/2601a07b-86a2-4d2a-b96a-1eaa26d1598b">
 
 <img width="800" alt="스크린샷 2023-08-04 오후 11 05 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/8986d1c5-c232-4fd9-bf33-278dd561dbb1">
