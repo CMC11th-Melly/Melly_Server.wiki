@@ -171,7 +171,7 @@ public class DistributedLockAop {
 - 실제 비즈니스 로직에 적용한 코드
 
 ```java
-    @DistributedLock(key = "#groupId", waitTime = 3L, leaseTime = 2L)
+    @DistributedLock(key = "#groupId", waitTime = 3L, leaseTime = 2L) // 어노테이션을 등록하면 자동으로 분산락이 메서드에 적용됩니다
     @Transactional
     public void participateToGroup(final Long userId, final Long groupId) {
 
