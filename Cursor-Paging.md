@@ -68,10 +68,7 @@ LIMIT 10
 - 성능 개선 적용 후 어플리케이션 코드
 
 ```java
- public Slice<MemoryResponseDto> searchMemoryUserCreatedForMyPage(Long lastId, 
-																									      Pageable pageable, 
-																									                Long userId, 
-																										              GroupType groupType) {
+ public Slice<MemoryResponseDto> searchMemoryUserCreatedForMyPage(Long lastId, Pageable pageable, Long userId, GroupType groupType) {
 
     List<MemoryResponseDto> result = query.select(Projections.constructor(MemoryResponseDto.class,
                         memory.id,
