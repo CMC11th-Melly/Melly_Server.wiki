@@ -106,7 +106,7 @@ public List<PlaceScrapCountResponseDto> countByPlaceScrapType(Long userId) {
 
 ### 성능 개선 효과
 
-**성능 개선 후 스크랩 조회 성능 테스트를 진행했을때의 TPS**
+- **성능 개선 후 스크랩 조회 성능 테스트를 진행했을때의 TPS**
 <img width="800" alt="스크린샷 2023-08-04 오후 11 04 47" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/2601a07b-86a2-4d2a-b96a-1eaa26d1598b">
 
 <img width="800" alt="스크린샷 2023-08-04 오후 11 05 00" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/8986d1c5-c232-4fd9-bf33-278dd561dbb1">
