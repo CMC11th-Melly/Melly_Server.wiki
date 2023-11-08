@@ -31,6 +31,8 @@ Redis는 redis.conf라는 설정 파일을 통해 **메모리 관리**, **백업
 레디스 공식 문서에서는 캐시의 일부 요소가 나머지 요소보다 훨씬 자주 액세스 될 것이라 예상될때 **allkeys-lru** 정책을 사용하도록 권장합니다. 실제 Melly 서비스 예시로 “작성된 메모리 상세 보기” 기능은 최신에 작성된 메모리가 유저들에 의해 자주 조회될 확률이 높습니다. 따라서 **allkeys-lru 정책을 선택하는것이 합리적**이라 판단할 수 있습니다. allkeys-lru와 같은 LRU 정책인 **volatile-lru**의 경우, 하나의 Redis 인스턴스에 **Cache와 Persistence가 함께 운영**될때 효과적입니다. 현재 Melly 서비스는 **Persistence 없이 cache와 토큰 저장소로만 활용**이 되기에 volatile-lru는 적합하지 않다고 판단했습니다. 
 - [참고 공식문서 페이지](https://redis.io/docs/reference/eviction/)
 
+<br>
+
 ### ✅ 캐시 적용 사례
 
 Melly 서비스 내에 캐시를 적용한 부분이 많지만, 대표적인 케이스로 **스크랩한 장소의 개수를 카운트 하는 기능**을 가져왔습니다.
