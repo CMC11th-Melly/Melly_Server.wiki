@@ -81,6 +81,8 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 - Spring Security PasswordEncoder의 **Strength(암호화 강도)를 20에서 4로 감소**
 - Redis에 FCM 토큰을 저장하는 로직을 **비동기 이벤트 기반**으로 변경
 
+<br>
+
 - 성능 개선 후 테스트를 진행했을때 TPS
 
 <img width="800" alt="ㄴㅇㄹㄴ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/18d74e21-987b-4ef9-9807-ccbc6bf46973">
@@ -88,7 +90,7 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 <img width="800" alt="ㄹㅇㄹㅇㄴㄹ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4e679db0-9248-49ce-98ce-7dec99606b37">
 
 
-성능 개선 전과 동일한 세팅으로 테스트를 진행했을때, **에러율 0%**와 **58 TPS**를 달성한 것을 알 수 있습니다. 즉, 성능 개선 작업을 통해 **TPS를 7배 상승** 시키는 결과를 얻었습니다. 
+성능 개선 전과 동일한 세팅으로 테스트를 진행했을때, **에러율 0%**와 **58 TPS**를 달성한 것을 알 수 있습니다. 즉, 성능 개선 작업을 통해 **TPS를 약 6배 상승** 시키는 결과를 얻었습니다. 
 
 ### ✅ 유저와 트래픽이 더 증가했을때 고려해볼 수 있는 해결법
 
