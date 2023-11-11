@@ -32,5 +32,5 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
 - 기타 고민 사항
   - 객체 지향
-   - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
-   - [Client 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㄴㅇ)
+    - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
+    - [Client 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㄴㅇ)
