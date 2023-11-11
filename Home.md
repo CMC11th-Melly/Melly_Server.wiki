@@ -35,4 +35,4 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
     - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
     - [Client 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㄴㅇ)
   - REDIS
-    - Lettuce의 고성능의 기반인 Netty의 비동기 분석(ㅁㅇㄴㄹㄴㅇㄹ)
+    - [Lettuce의 고성능의 기반인 Netty의 비동기 분석](ㅁㅇㄴㄹㄴㅇㄹ)
