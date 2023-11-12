@@ -137,7 +137,7 @@ public class CustomCache implements Cache {
 
 	private ValueWrapper fallback() {
 		log.error("global cache server down, fallback method start");
-		return null;
+		return null; // null을 반환하면 spring cache가 cache miss로 판단 후 DB 조회 로직을 실행합니다.
 	}
 }
 ```
