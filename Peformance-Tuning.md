@@ -12,11 +12,10 @@
 > - DB : EC2 t2.micro, MySQL
 > - 토큰 저장소 : EC2 t2.micro, Redis
 > - DB 저장 유저 수 : 10만
-> - MySQL Max-Connection : 150 (Default)
 > - Hikari 커넥션 풀
 >     - MaxPoolSize : 10 (Default)
 >     - Minimum-Idle-Size : 10 (Default)
-> - Nginx Max-Connection : 60s (Default)
+
 
 **테스트 시나리오**
 
@@ -25,22 +24,20 @@
 
 ### ✅ 성능 개선 전 결과
 
-- 성능 개선 없이 로그인 성능 테스트를 진행했을때의 TPS
+**성능 개선 없이 로그인 성능 테스트를 진행했을때의 TPS**
 
 <img width="800" alt="스크린샷 2023-08-04 오후 4 20 59" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/5f0e41f1-fbab-4bc1-a543-4e891a9e9e16">
 
 <img width="800" alt="스크린샷 2023-08-04 오후 4 21 24" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/1177ad4e-9e82-43d9-9fd2-8187e4970287">
 
 
-TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리하다가 **Nginx의 timeout 시간인 60초**부터 **504 Error**가 발생하면서 로그인이 실패하는걸 알 수 있습니다. 
-
-**EC2 t2.micro**라는 낮은 스펙의 인스턴스 내에서 최대한의 성능 개선을 이뤄보기 위해 **에러 발생률 감소**와 **TPS 수치 개선**을 목적으로 성능 최적화를 진행했습니다.
+TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리하다가 **Nginx의 timeout 시간인 60초**부터 **504 Error**가 발생하면서 로그인이 실패하는걸 알 수 있습니다. **EC2 t2.micro**라는 낮은 스펙의 인스턴스 내에서 최대한의 성능 개선을 이뤄보기 위해 **에러 발생률 감소**와 **TPS 수치 개선**을 목적으로 성능 최적화를 진행했습니다.
 
 ### ✅ 성능 개선 방향 및 결과
 
 성능 개선을 위해 코드 단에서 병목 지점이 될 수 있는 코드를 분석했습니다. 
 
-- 성능 개선 전 로그인 로직
+**성능 개선 전 로그인 로직**
 
 ```java
 @Transactional
@@ -83,7 +80,7 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 
 <br>
 
-- 성능 개선 후 테스트를 진행했을때 TPS
+**성능 개선 후 테스트를 진행했을때 TPS**
 
 <img width="800" alt="ㄴㅇㄹㄴ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/18d74e21-987b-4ef9-9807-ccbc6bf46973">
 
@@ -94,8 +91,7 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 
 ### ✅ 유저와 트래픽이 더 증가했을때 고려해볼 수 있는 해결법
 
-- 서버 인스턴스의 **스케일 아웃, 스케일 업**
+- 서버 인스턴스의 **Scale up, Scale out**
 - 서버 인스턴스 스케일 업에 따른 Hikari 커넥션 풀 **적정 사이즈 변경**
-- Nginx의 Keep-Alive 설정 튜닝
 - **Rate Limiter**를 통한 동시 접속자 제한
 - **큐 서비스** (AWS SQS)를 사용한 동시 접속 속도 제한
