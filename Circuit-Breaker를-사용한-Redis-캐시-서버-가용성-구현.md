@@ -19,6 +19,7 @@ Cache를 사용하기 위해서 다양한 전략이 존재합니다. 그중 Spri
 
 기존 Spring Cache를 커스터마이징하기 위해서는 Cache와 CacheManager를 재정의해야 합니다.
 
+코드 링크 : [CacheConfig.java](https://github.com/CMC11th-Melly/Melly_Server/blob/a9d65fe8192c9f8007cbe2e8316abdbf781e60cf/core/core-api/src/main/java/cmc/mellyserver/config/cache/CacheConfig.java)
 ```java
 @Bean
 public CacheManager redisCacheManager(@Qualifier("redisCacheConnectionFactory") RedisConnectionFactory connectionFactory) {
