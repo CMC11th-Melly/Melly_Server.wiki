@@ -23,8 +23,6 @@ public class CacheConfig {
    @Value("${spring.redis.cache.port}")
    private int port;
 
-   private static final String CACHE_CURCUIT_BREAKER = "cache_curcuit_breaker";
-
    @Bean(name = "redisCacheConnectionFactory")
    RedisConnectionFactory redisCacheConnectionFactory() {
 	RedisStandaloneConfiguration redisStandaloneConfiguration = new RedisStandaloneConfiguration();
