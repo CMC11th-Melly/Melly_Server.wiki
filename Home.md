@@ -35,7 +35,7 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
     - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
     - [Client 모듈 객체 지향 설계 고민 사항](https://github.com/CMC11th-Melly/Melly_Server/wiki/Client-%EB%AA%A8%EB%93%88-%EA%B0%9D%EC%B2%B4-%EC%A7%80%ED%96%A5-%EC%84%A4%EA%B3%84-%EA%B3%A0%EB%AF%BC-%EC%82%AC%ED%95%AD) 
   - REDIS
-    - [토큰 저장용 Redis와 캐시용 Redis 분리를 통한 가용성 확보](ㅁㄴㅇㄹㄴ)
+    - [토큰 저장용 Redis와 캐시용 Redis 분리를 통한 가용성 확보](https://github.com/CMC11th-Melly/Melly_Server/wiki/%ED%86%A0%ED%81%B0-%EC%A0%80%EC%9E%A5%EC%9A%A9-Redis%EC%99%80-%EC%BA%90%EC%8B%9C%EC%9A%A9-Redis-%EB%B6%84%EB%A6%AC%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B0%80%EC%9A%A9%EC%84%B1-%ED%99%95%EB%B3%B4)
     - [서킷 브레이커를 사용한 Redis 분산 캐시 환경의 가용성 확보](https://github.com/CMC11th-Melly/Melly_Server/wiki/Circuit-Breaker%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-Redis-%EC%BA%90%EC%8B%9C-%EC%84%9C%EB%B2%84-%EA%B0%80%EC%9A%A9%EC%84%B1-%EA%B5%AC%ED%98%84)
   - AOP
     - [AOP 기반 장소 추가 로직 분리를 통한 코드 가독성 향상](ㅁㄴㄹㄴㅁㅇㄹ)
