@@ -90,3 +90,41 @@ interface KakaoLoginApi {
 ```
 
 ### ✅ 엔티티 대신 DTO 사용을 통한 모듈간 의존성 분리
+
+Client 클래스는 기존에 `getUserData` 메서드 내에서 User 엔티티를 생성 후 반환하는 방식으로 구현됐었습니다.
+
+코드 링크 : [KakaoClient.java](https://github.com/CMC11th-Melly/Melly_Server/blob/develop/clients/client-auth/src/main/java/cmc/mellyserver/clientauth/api/KakaoClient.java)
+```java
+public class KakaoClient implements LoginClient {
+
+  private static final String AUTH_PREFIX = "Bearer ";
+
+  private final KakaoLoginApi kakaoLoginApi;
+  
+  ...
+  
+  /*
+  기존 코드는 getUserData 메서드가 User 엔티티를 반환함 
+  */ 
+  @Override 
+  public User getUserData(String accessToken) {
+     return kakaoLoginApi.call(AUTH_PREFIX + accessToken).toResult();
+  }
+}
+```
+이렇게 구현하기 위해서는 Compile 타임에 User 엔티티가 필요했기에 client-auth 모듈에서 db-core 모듈을 implementation했습니다. 
+```gradle
+dependencies {
+
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    implementation 'io.github.openfeign:feign-hc5' // Open Feign의 클라이언트로 Apache HttpClient5를 사용합니다
+
+    ...
+
+    implementation project(":storage:db-core") // User 엔티티가 Compile 타임에 필요함
+}
+```
+
+client-auth 모듈은 db-core 모듈 중 User 엔티티 하나만 필요함에도 모듈 전체를 컴파일 타임에 포함해야 합니다. 이는 결과적으로 컴파일 타임을 증가시킵니다. 따라서 User 엔티티를 반환하는 대신 DTO를 반환함으로써 db-core 모듈에 대한 의존성을 제거했습니다. 
+
+
