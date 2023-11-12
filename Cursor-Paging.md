@@ -33,7 +33,6 @@ Melly 서비스는 **리스트를 조회**해야 하는 기능이 많고, 모바
 > - 서버 : EC2 t2.micro (1CPU, 1RAM)
 > - DB : EC2 t2.micro, MySQL
 > - DB 저장 메모리 수 : 100만
-> - MySQL Max-Connection : 150 (Default)
 > - Hikari 커넥션 풀
 >     - MaxPoolSize : 10 (Default)
 >     - Minimum-Idle-Size : 10 (Default)
@@ -42,7 +41,6 @@ Melly 서비스는 **리스트를 조회**해야 하는 기능이 많고, 모바
 
 > - 동시 접속자 : 1초동안 500명
 > - 반복 횟수 : 5번
-> - 반복 횟수 5번 선정 이유 : 페이징 쿼리는 한 페이지만 조회하기 보다 **스크롤과 함께 연속적인 페이지를 조회**하는 경우가 많기에, 이전 테스트들과 다르게 반복횟수를 5번으로 증가시켰습니다.
 
 ### ✅ **Cursor** 기반 페이징 적용
 
