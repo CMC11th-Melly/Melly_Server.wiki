@@ -43,14 +43,14 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 @Transactional
 public TokenResponseDto login(AuthLoginRequestDto authLoginRequestDto) {
 
-        User user = checkEmail(authLoginRequestDto.getEmail()); .... (1)
-	checkPassword(authLoginRequestDto.getPassword(), user.getPassword()); .... (2)
+    User user = checkEmail(authLoginRequestDto.getEmail()); .... (1)
+    checkPassword(authLoginRequestDto.getPassword(), user.getPassword()); .... (2)
 
-	TokenDto tokenDto = tokenService.createToken(user); .... (3)
-	fcmTokenRepository.saveToken(user.getId().toString(), authLoginRequestDto.getFcmToken()); .... (4)
+    TokenDto tokenDto = tokenService.createToken(user); .... (3)
+    fcmTokenRepository.saveToken(user.getId().toString(), authLoginRequestDto.getFcmToken()); .... (4)
 
-	return TokenResponseDto.of(tokenDto.accessToken(), tokenDto.refreshToken().getToken());
-	}
+    return TokenResponseDto.of(tokenDto.accessToken(), tokenDto.refreshToken().getToken());
+}
 ```
 
 1. DB에 이메일이 존재하는지 체크하는 부분입니다. **디스크 랜덤 I/O**가 발생합니다.
