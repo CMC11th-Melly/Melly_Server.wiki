@@ -74,5 +74,19 @@ public OAuthResponseDto login(OAuthLoginRequestDto oAuthLoginRequestDto) {
 ```
 
 ### ✅ 접근 지시자를 사용한 인증 클라이언트 외부 노출 방지
+현재 프로젝트는 통신 클라이언트로 OpenFeign을 사용하고 있습니다. 하지만 전체 서비스 입장에서는 통신 클라이언트가 RestTemplate인지 OpenFeign인지는 관심사가 아닙니다. 사용하는 측에서는 통신 클라이언트를 감싸고 있는 Client 객체를 통해서만 외부와 통신을 진행하면 됩니다.
+
+만약 OpenFeign의 접근 지시자를 public으로 설정하면 **타 모듈에서 OpenFeign을 그대로 사용할 수 있고, 타 모듈은 구체 통신 클라이언트에 의존하게 됩니다**. 만약 서비스의 통신 클라이언트를 WebClient로 변경한다면 OpenFeign을 직접 사용하는 측에서는 코드 수정이 필요해집니다. 따라서 OpenFeign 코드의 접근 지시자를 **package default**로 지정함으로써 타 모듈에게서 구체 통신 클라이언트를 숨겼습니다.
+
+코드 링크 : [KakaoLoginApi.java](https://github.com/CMC11th-Melly/Melly_Server/blob/develop/clients/client-auth/src/main/java/cmc/mellyserver/clientauth/api/KakaoLoginApi.java)
+```java
+// package default로 접근 지시자를 설정
+@FeignClient(name = "kakaoLogin", url = "${client.oauth.uri.kakao}")
+interface KakaoLoginApi {
+
+  @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+  KakaoResource call(@RequestHeader(value = "Authorization") String accessToken);
+}
+```
 
 ### ✅ 엔티티 대신 DTO 사용을 통한 모듈간 의존성 분리
