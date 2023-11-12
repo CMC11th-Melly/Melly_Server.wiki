@@ -35,5 +35,5 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
     - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
     - [Client 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㄴㅇ) 
   - REDIS
-    - [토큰 저장용 Redis와 캐시용 Redis 분리](ㅁㄴㅇㄹㄴ)
-    - [서킷 브레이커를 사용한 Redis 분산 캐시 환경의 가용성 보장](ㅁㅇㄴㄹㄴㅇㄹ)
+    - [토큰 저장용 Redis와 캐시용 Redis 분리를 통한 가용성 확보](ㅁㄴㅇㄹㄴ)
+    - [서킷 브레이커를 사용한 Redis 분산 캐시 환경의 가용성 확보](ㅁㅇㄴㄹㄴㅇㄹ)
