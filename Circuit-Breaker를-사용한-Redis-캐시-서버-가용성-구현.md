@@ -77,6 +77,7 @@ CircuitBreakerConfig config = CircuitBreakerConfig
 return circuitBreakerRegistry;
 }
 ```
+CustomCacheManager는 Cache로 서킷 브레이커 인스턴스를 전달해주는 역할을 합니다.
 
 ```java
 @Slf4j
@@ -103,6 +104,7 @@ public class CustomCacheManager implements CacheManager {
 	}
 }
 ```
+CustomCache에서는 서킷 브레이커를 사용하여 캐시를 조회합니다. 예외가 발생하면 Fallback 메서드를 실행합니다. Spring Cache는 ValueWrapper 값으로 null을 반환하면 캐시가 적용된 실제 로직을 실행해서 DB 조회를 합니다.
 
 ```java
 @Slf4j
@@ -117,12 +119,6 @@ public class CustomCache implements Cache {
 		this.circuitBreaker = circuitBreaker;
 
 	}
-
-	@Override
-	public String getName() {
-		return globalCache.getName();
-	}
-
 
 	@Override
 	public ValueWrapper get(Object key) {
@@ -143,6 +139,8 @@ public class CustomCache implements Cache {
 	}
 }
 ```
+
+### ✅ Result
 
 Redis 서버가 다운된 후, 캐시를 조회하는 로직을 호출하면 지정한 fallback 메서드가 실행되며 실제 DB에서 조회를 하게 됩니다.
 
