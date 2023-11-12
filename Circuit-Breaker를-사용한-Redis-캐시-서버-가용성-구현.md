@@ -40,6 +40,7 @@ public CacheManager redisCacheManager(@Qualifier("redisCacheConnectionFactory") 
         return new CustomCacheManager(redisCacheManager, circuitBreakerRegistry.circuitBreaker(CACHE_CURCUIT_BREAKER));
 }
 ```
+서킷 브레이커 설정을 자세히 살펴보겠습니다. Resilence4j 기반 Circuit Breaker의 가장 보편적인 사용법은 AOP 기반으로 @CircuitBreaker 어노테이션을 붙여서 사용하는 것입니다. 하지만, Cache 객체에는 AOP 기반으로 적용할 수 없기에 직접 Circuit Breaker 인스턴스를 생성 후 Cache에 주입하는 방식을 사용했습니다.
 
 ```java
 private CircuitBreakerRegistry configCircuitBreaker() {
