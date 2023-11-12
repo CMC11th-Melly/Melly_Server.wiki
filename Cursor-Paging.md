@@ -115,13 +115,13 @@ Group 테이블의 경우 **인덱스 풀스캔**, Memory 테이블의 경우 **
 
 정렬 기능을 삭제한뒤 쿼리 시간이 확연히 단축된 것을 알 수 있습니다.
 
-- 성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 20번)
+**성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 20번)**
 
 <img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4b035894-a0c5-4128-a669-12348e7fd823">
 
 <img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/dedd008c-d62b-48b9-aa08-db047cec0d83">
 
-- 성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 989999번)
+**성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 989999번)**
 
 <img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/a174e1ce-ebcd-4fea-8383-3b5b5417a253">
 
