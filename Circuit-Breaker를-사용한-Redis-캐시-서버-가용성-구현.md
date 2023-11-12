@@ -13,3 +13,63 @@ Cache를 사용하기 위해서 다양한 전략이 존재합니다. 그중 Spri
 <img width="681" alt="스크린샷 2023-11-12 오후 6 40 18" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/e6a1c076-ecc0-48b3-bf75-972fd1ed4d83">
 
 즉, Redis 서버 장애 시 DB 쿼리로 우회하는 방식은 사용자가 직접 구현해줘야 한다고 생각했습니다. 예외 발생 시 Fallback 메서드를 호출하는 방식을 떠올렸고, Resilence4j의 Circuit Breaker를 적용해보기로 했습니다.
+
+### ✅ Implementation
+
+기존 Spring Cache를 커스터마이징하기 위해서는 Cache와 CacheManager를 재정의해야 합니다.
+
+```java
+@Bean
+public CacheManager redisCacheManager(@Qualifier("redisCacheConnectionFactory") RedisConnectionFactory connectionFactory) {
+
+	RedisCacheConfiguration defaultConfig = RedisCacheConfiguration.defaultCacheConfig()
+		.serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(
+			new GenericJackson2JsonRedisSerializer(objectMapper())));
+
+	Map<String, RedisCacheConfiguration> redisCacheConfigMap = new HashMap<>();
+    
+        .... // 생략
+
+	RedisCacheManager redisCacheManager = RedisCacheManager.builder(connectionFactory)
+		.withInitialCacheConfigurations(redisCacheConfigMap)
+		.build();
+
+	CircuitBreakerRegistry circuitBreakerRegistry = configCircuitBreaker(); // 서킷 브레이커 설정 정보 등록
+
+        // 커스텀한 CacheManager를 등록. 이때 서킷 브레이커 인스턴스를 주입한다. 
+        return new CustomCacheManager(redisCacheManager, circuitBreakerRegistry.circuitBreaker(CACHE_CURCUIT_BREAKER));
+}
+```
+
+```java
+private CircuitBreakerRegistry configCircuitBreaker() {
+
+CircuitBreakerConfig config = CircuitBreakerConfig
+	.custom()
+	.slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED) // 개수 베이스로 서킷 Open 여부 판별
+	.slidingWindowSize(5) // 슬라이딩 윈도우 크기
+	.failureRateThreshold(80) // Open으로 판별되는 비율
+	.waitDurationInOpenState(Duration.ofSeconds(20)) // Open 상태가 유지되는 시간
+	.permittedNumberOfCallsInHalfOpenState(4) // Half Open 상태에서 몇개의 요청을 체크하는지 여부
+	.automaticTransitionFromOpenToHalfOpenEnabled(true) // Open에서 Half Open 상태로 자동으로 변경 여부
+	.recordExceptions(QueryTimeoutException.class) // 등록한 예외가 발생하면 서킷 브레이커 카운트 증가
+	.build();
+
+        CircuitBreakerRegistry circuitBreakerRegistry = CircuitBreakerRegistry.custom().withCircuitBreakerConfig(config)
+		.addRegistryEventConsumer(new RegistryEventConsumer<CircuitBreaker>() {
+
+		@Override
+		public void onEntryAddedEvent(EntryAddedEvent<CircuitBreaker> entryAddedEvent) {
+
+			CircuitBreaker.EventPublisher eventPublisher = entryAddedEvent.getAddedEntry().getEventPublisher();
+
+			eventPublisher.onStateTransition(event -> log.info("onStateTransition {}", event)); // 서킷의 상태가 바뀔때 발생하는 이벤트
+			eventPublisher.onError(event -> log.error("onError {}", event)); // 사용자가 등록한 예외를 감지
+			eventPublisher.onSuccess(event -> log.info("onSuccess {}", event)); // 정상적으로 동작했을시 감지
+			eventPublisher.onCallNotPermitted(event -> log.info("onCallNotPermitted {}", event)); // 서킷이 Open된 이후 들어온 요청 감지
+		}
+
+	}).build();
+return circuitBreakerRegistry;
+}
+```
