@@ -34,6 +34,9 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - 객체 지향
     - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
     - [Client 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㄴㅇ) 
+    - [아키텍처 계층 추가를 통한 비즈니스 로직 가독성 향상](ㅁㄴㅇㄹㅁㄴㅇㄹ)
   - REDIS
     - [토큰 저장용 Redis와 캐시용 Redis 분리를 통한 가용성 확보](ㅁㄴㅇㄹㄴ)
     - [서킷 브레이커를 사용한 Redis 분산 캐시 환경의 가용성 확보](ㅁㅇㄴㄹㄴㅇㄹ)
+  - AOP
+    - [AOP 기반 장소 추가 로직 분리를 통한 코드 가독성 향상](ㅁㄴㄹㄴㅁㅇㄹ)
