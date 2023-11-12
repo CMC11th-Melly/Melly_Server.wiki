@@ -155,3 +155,9 @@ onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. E
 
 onStateTransition : CircuitBreaker 'cache_curcuit_breaker' changed state from HALF_OPEN to CLOSED
 ```
+
+### ✅ 결론
+
+서킷 브레이커를 사용하여 분산 캐시 서버가 회복될때까지 DB에서 데이터를 조회하도록 구현했습니다. 실제 Redis 서버를 운영할때는 클러스터 기반 고가용성을 통해 Redis 서버가 다운되는 시간을 최소화할 것 입니다. 하지만 죽은 노드가 교체되는 동안 유저 트래픽은 얼마든지 들어올 수 있기에 DB로 우회해서 조회하는 작업은 마지막 방안으로 꼭 구현해놔야 한다고 생각합니다. 
+
+만약 서비스가 대규모 트래픽을 받는 서비스라면 캐시로 향하던 트래픽이 순간적으로 DB로 몰림으로써 DB가 죽어버릴 수 있습니다. 이를 해결하기 위해 DB로 직접 조회하기 전에 추가적인 Cache Layer를 구축함으로써 캐시 Layer에서 트래픽을 최대한 해결하도록 구현해야 한다고 생각합니다.
