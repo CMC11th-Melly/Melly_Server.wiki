@@ -25,11 +25,11 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
   - [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
 - 이력서 기반
-  - [Cache Management](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
-  - [Cursor Paging](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cursor-Paging)
-  - [Distributed Lock](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
-  - [Performance Tuning](https://github.com/CMC11th-Melly/Melly_Server/wiki/Peformance-Tuning)
-  - [Multi Module Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
+  - [캐싱을 통한 조회 성능 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
+  - [커서 페이징을 통한 조회 성능 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cursor-Paging)
+  - [레디스 기반 분산락을 통한 데이터 정합성 보장](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
+  - [로그인 로직 성능 개선 사례](https://github.com/CMC11th-Melly/Melly_Server/wiki/Peformance-Tuning)
+  - [멀티 모듈 아키텍처 구현을 통한 기능간 응집성 강화](https://github.com/CMC11th-Melly/Melly_Server/wiki/Multi-Module-Architecture)
 - 기타 고민 사항
   - 객체 지향
     - [Infra 모듈 객체 지향 설계 고민 사항](ㅁㄴㅇㄹㅇㄴ)
