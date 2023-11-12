@@ -25,7 +25,7 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
   - [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
 - 이력서 기반
-  - [캐싱을 통한 조회 성능 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cache-Management)
+  - [캐싱을 통한 조회 성능 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/%EC%BA%90%EC%8B%9C%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-%EC%A1%B0%ED%9A%8C-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
   - [커서 페이징을 통한 조회 성능 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/Cursor-Paging)
   - [레디스 기반 분산락을 통한 데이터 정합성 보장](https://github.com/CMC11th-Melly/Melly_Server/wiki/Lock)
   - [로그인 로직 성능 개선 사례](https://github.com/CMC11th-Melly/Melly_Server/wiki/Peformance-Tuning)
