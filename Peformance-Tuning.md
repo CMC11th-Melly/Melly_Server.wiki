@@ -41,24 +41,16 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 
 ```java
 @Transactional
-    public TokenResponseDto login(AuthLoginRequestDto authLoginRequestDto) {
+public TokenResponseDto login(AuthLoginRequestDto authLoginRequestDto) {
 
-        User user = checkEmail(authLoginRequestDto.getEmail()); // ----- 1
-        checkPassword(authLoginRequestDto.getPassword(), user.getPassword()); // ----- 2
+        User user = checkEmail(authLoginRequestDto.getEmail()); .... (1)
+	checkPassword(authLoginRequestDto.getPassword(), user.getPassword()); .... (2)
 
-        user.updateLastLoginTime(LocalDateTime.now());
+	TokenDto tokenDto = tokenService.createToken(user); .... (3)
+	fcmTokenRepository.saveToken(user.getId().toString(), authLoginRequestDto.getFcmToken()); .... (4)
 
-        String accessToken = tokenProvider.createAccessToken(user.getId(), user.getRoleType());
-        RefreshTokenDto refreshToken = tokenProvider.createRefreshToken(user.getId(), user.getRoleType());
-
-        // ----- 3
-        refreshTokenRepository.save(new RefreshToken(refreshToken.getToken(), user.getId()), refreshToken.getExpiredAt());
-
-        // ----- 4
-        fcmService.saveToken(user.getId(), authLoginRequestDto.getFcmToken());
-
-        return TokenResponseDto.of(accessToken, refreshToken.getToken());
-    }
+	return TokenResponseDto.of(tokenDto.accessToken(), tokenDto.refreshToken().getToken());
+	}
 ```
 
 1. DB에 이메일이 존재하는지 체크하는 부분입니다. **디스크 랜덤 I/O**가 발생합니다.
@@ -87,7 +79,7 @@ TPS 그래프를 보면 **8 TPS** 정도의 처리량으로 로그인을 처리�
 <img width="800" alt="ㄹㅇㄹㅇㄴㄹ" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4e679db0-9248-49ce-98ce-7dec99606b37">
 
 
-성능 개선 전과 동일한 세팅으로 테스트를 진행했을때, **에러율 0%**와 **58 TPS**를 달성한 것을 알 수 있습니다. 즉, 성능 개선 작업을 통해 **TPS를 약 6배 상승** 시키는 결과를 얻었습니다. 
+성능 개선 전과 동일한 세팅으로 테스트를 진행했을때, **58 TPS**를 달성한 것을 알 수 있습니다. 즉, 성능 개선 작업을 통해 **TPS를 약 6배 상승** 시키는 결과를 얻었습니다. 
 
 ### ✅ 유저와 트래픽이 더 증가했을때 고려해볼 수 있는 해결법
 
