@@ -14,6 +14,9 @@ Cache를 사용하기 위해서 다양한 전략이 존재합니다. 그중 Spri
 
 즉, Redis 서버 장애 시 DB 쿼리로 우회하는 방식은 사용자가 직접 구현해줘야 한다고 생각했습니다. 예외 발생 시 Fallback 메서드를 호출하는 방식을 떠올렸고, Resilence4j의 Circuit Breaker를 적용해보기로 했습니다.
 
+
+<img width="391" alt="스크린샷 2023-11-12 오후 7 19 48" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/11b2b549-988f-4154-8e9d-af9fffa06b69">
+
 ### ✅ Implementation
 
 기존 Spring Cache를 커스터마이징하기 위해서는 Cache와 CacheManager를 재정의해야 합니다.
