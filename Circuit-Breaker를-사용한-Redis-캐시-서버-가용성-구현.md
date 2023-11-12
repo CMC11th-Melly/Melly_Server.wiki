@@ -143,9 +143,26 @@ public class CustomCache implements Cache {
 	}
 }
 ```
-<img width="939" alt="스크린샷 2023-11-12 오후 7 03 37" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/82a9f137-25fd-4eea-b7a9-36bc220c1906">
 
-<img width="1164" alt="스크린샷 2023-11-12 오후 7 05 01" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/0c1436df-dbc4-4ff1-ac4f-ff1724deb6c6">
+Redis 서버가 다운된 후, 캐시를 조회하는 로직을 호출하면 지정한 fallback 메서드가 실행되며 실제 DB에서 조회를 하게 됩니다.
+
+```bash
+onError : CircuitBreaker 'cache_curcuit_breaker' recorded an error: 'org.springframework.dao.QueryTimeoutException: Redis command timed out'. Elapsed time: 1006 ms
+
+[cmc.mellyserver.config.cache.CustomCache.fallback:50] - global cache server down, fallback method start
+
+[org.hibernate.engine.jdbc.spi.SqlStatementLogger.logStatement:133] - select u1_0.user_id,u1_0.age_group,u1_0.created_date,u1_0.email,u1_0.enable_app_push,u1_0.enable_comment_like_push,u1_0.enable_comment_push,u1_0.fcm_token,u1_0.gender,u1_0.last_modified_date,u1_0.nickname,u1_0.password,u1_0.profile_image,u1_0.provider,u1_0.role_type,u1_0.social_id,u1_0.user_status from tb_user u1_0 where u1_0.user_id=?
+```
+
+일정 횟수만큼 error가 발생하면 서킷이 OPEN 상태로 변경됩니다. 이때부터 Redis 조회를 시도하지 않고 Fail Fast로 바로 DB 조회를 진행합니다.
+```bash
+onError: CircuitBreaker 'cache_curcuit_breaker' recorded an error: 'org.springframework.dao.QueryTimeoutException: Redis command timed out'. Elapsed time: 1006 ms
+
+onStateTransition : CircuitBreaker 'cache_curcuit_breaker' changed state from CLOSED to OPEN
+
+```
+
+Redis 서버 복구 후, HALF_OPEN 상태에서 Success Call을 일정 횟수 이상 실행하면 서킷의 상태가 CLOSED로 돌아옵니다.
 
 ```bash
 onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. Elapsed time: 3 ms
@@ -158,6 +175,7 @@ onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. E
 
 onStateTransition : CircuitBreaker 'cache_curcuit_breaker' changed state from HALF_OPEN to CLOSED
 ```
+이렇게 Spring Cache와 Resilence4j 서킷 브레이커 조합을 통해 가용성을 보장하는 캐시 기능을 구현해볼 수 있었습니다.
 
 ### ✅ 결론
 
