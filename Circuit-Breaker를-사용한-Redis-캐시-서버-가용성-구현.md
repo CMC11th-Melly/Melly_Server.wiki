@@ -140,3 +140,18 @@ public class CustomCache implements Cache {
 	}
 }
 ```
+<img width="939" alt="스크린샷 2023-11-12 오후 7 03 37" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/82a9f137-25fd-4eea-b7a9-36bc220c1906">
+
+<img width="1164" alt="스크린샷 2023-11-12 오후 7 05 01" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/0c1436df-dbc4-4ff1-ac4f-ff1724deb6c6">
+
+```bash
+onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. Elapsed time: 3 ms
+
+onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. Elapsed time: 3 ms
+
+onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. Elapsed time: 3 ms
+
+onSuccess : CircuitBreaker 'cache_curcuit_breaker' recorded a successful call. Elapsed time: 2 ms
+
+onStateTransition : CircuitBreaker 'cache_curcuit_breaker' changed state from HALF_OPEN to CLOSED
+```
