@@ -74,3 +74,69 @@ CircuitBreakerConfig config = CircuitBreakerConfig
 return circuitBreakerRegistry;
 }
 ```
+
+```java
+@Slf4j
+public class CustomCacheManager implements CacheManager {
+
+	private final CacheManager delegate;
+
+	private final CircuitBreaker circuitBreaker;
+
+	public CustomCacheManager(CacheManager delegate, CircuitBreaker circuitBreaker) {
+		this.delegate = delegate;
+		this.circuitBreaker = circuitBreaker;
+	}
+
+	@Override
+	public Cache getCache(String name) {
+
+		return new CustomCache(delegate.getCache(name), circuitBreaker);
+	}
+
+	@Override
+	public Collection<String> getCacheNames() {
+		return delegate.getCacheNames();
+	}
+}
+```
+
+```java
+@Slf4j
+public class CustomCache implements Cache {
+
+	private final Cache globalCache;
+
+	private final CircuitBreaker circuitBreaker;
+
+	public CustomCache(Cache globalCache, CircuitBreaker circuitBreaker) {
+		this.globalCache = globalCache;
+		this.circuitBreaker = circuitBreaker;
+
+	}
+
+	@Override
+	public String getName() {
+		return globalCache.getName();
+	}
+
+
+	@Override
+	public ValueWrapper get(Object key) {
+
+		Supplier<ValueWrapper> flightsSupplier = () -> (globalCache.get(key)); // 실행할 로직. Redis 분산 캐시의 메서드를 호출.
+
+		return Decorators
+			.ofSupplier(flightsSupplier) // 실행할 로직을 등록
+			.withCircuitBreaker(circuitBreaker) // 서킷 브레이커 인스턴스 등록
+			.withFallback((e) -> fallback()) // 예외 발생시 실행할 Fallback 메서드 등록
+			.decorate().get();
+
+	}
+
+	private ValueWrapper fallback() {
+		log.error("global cache server down, fallback method start");
+		return null;
+	}
+}
+```
