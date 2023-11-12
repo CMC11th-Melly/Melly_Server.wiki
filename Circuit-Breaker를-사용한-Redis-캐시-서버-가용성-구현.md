@@ -44,6 +44,7 @@ public CacheManager redisCacheManager(@Qualifier("redisCacheConnectionFactory") 
 ```
 서킷 브레이커 설정을 자세히 살펴보겠습니다. Resilence4j 기반 Circuit Breaker의 가장 보편적인 사용법은 AOP 기반으로 @CircuitBreaker 어노테이션을 붙여서 사용하는 것입니다. 하지만, Cache 객체에는 AOP 기반으로 적용할 수 없기에 직접 Circuit Breaker 인스턴스를 생성 후 Cache에 주입하는 방식을 사용했습니다.
 
+코드 링크 : [CacheConfig.java](https://github.com/CMC11th-Melly/Melly_Server/blob/a9d65fe8192c9f8007cbe2e8316abdbf781e60cf/core/core-api/src/main/java/cmc/mellyserver/config/cache/CacheConfig.java)
 ```java
 private CircuitBreakerRegistry configCircuitBreaker() {
 
@@ -78,6 +79,7 @@ return circuitBreakerRegistry;
 ```
 CustomCacheManager는 Cache로 서킷 브레이커 인스턴스를 전달해주는 역할을 합니다.
 
+코드 링크 : [CustomCacheManager.java](https://github.com/CMC11th-Melly/Melly_Server/blob/a9d65fe8192c9f8007cbe2e8316abdbf781e60cf/core/core-api/src/main/java/cmc/mellyserver/config/cache/CustomCacheManager.java)
 ```java
 @Slf4j
 public class CustomCacheManager implements CacheManager {
@@ -105,6 +107,7 @@ public class CustomCacheManager implements CacheManager {
 ```
 CustomCache에서는 서킷 브레이커를 사용하여 캐시를 조회합니다. 예외가 발생하면 Fallback 메서드를 실행합니다. Spring Cache는 ValueWrapper 값으로 null을 반환하면 캐시가 적용된 실제 로직을 실행해서 DB 조회를 합니다.
 
+코드 링크 : [CustomCache.java](https://github.com/CMC11th-Melly/Melly_Server/blob/a9d65fe8192c9f8007cbe2e8316abdbf781e60cf/core/core-api/src/main/java/cmc/mellyserver/config/cache/CustomCache.java)
 ```java
 @Slf4j
 public class CustomCache implements Cache {
