@@ -72,11 +72,9 @@ GROUP BY tps.scrap_type;
 > - 토큰 저장소 : EC2 t2.micro, Redis
 > - DB 저장 유저 수 : 10만
 > - DB 저장 스크랩 수 : 100만
-> - MySQL Max-Connection : 150 (Default)
 > - Hikari 커넥션 풀
 >     - MaxPoolSize : 10 (Default)
 >     - Minimum-Idle-Size : 10 (Default)
-> - Nginx Max-Connection : 60s (Default)
 
 **테스트 시나리오**
 
