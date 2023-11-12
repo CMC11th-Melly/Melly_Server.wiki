@@ -5,6 +5,53 @@
 
 ### ✅ Factory 객체를 사용한 인증 클라이언트 조회
 
+OAuth 제공사별 통신 클라이언트를 유연하게 선택하기 위해 LoginClient라는 공통 인터페이스를 구현하도록 했습니다.
+- supports : 클라이언트가 어떤 OAuth 제공사인지 판별하는 메서드
+- getUserData : OAuth 제공사 리소스 서버에서 데이터를 받아오는 메서드
+
+코드 링크 : [LoginClient.java](https://github.com/CMC11th-Melly/Melly_Server/blob/develop/clients/client-auth/src/main/java/cmc/mellyserver/clientauth/LoginClient.java)
+
+```java
+public interface LoginClient {
+
+  boolean supports(String provider);
+
+  LoginClientResult getUserData(String accessToken);
+}
+```
+
+`LoginClientFactory`에서는 find 메서드를 통해 원하는 Provider의 통신 클라이언트를 조회합니다. 이때 한번 조회한적이 있는 클라이언트는 빠르게 조회하기 위해 메모리 Map에 캐싱하는 방식을 채택했습니다.
+
+코드 링크 : [LoginClientFactory.java](https://github.com/CMC11th-Melly/Melly_Server/blob/develop/core/core-api/src/main/java/cmc/mellyserver/auth/LoginClientFactory.java)
+```java
+@Component
+@RequiredArgsConstructor
+public class LoginClientFactory {
+
+   private final List<LoginClient> loginClientList;
+
+   /*
+   한번 생성된 Client 객체를 런타임 내에 메모리상에 캐싱합니다
+   */
+   private final Map<Provider, LoginClient> factoryCache = new HashMap<>();
+
+   public LoginClient find(Provider provider) {
+	LoginClient loginClient = factoryCache.get(provider);
+	if (loginClient != null) {
+		return loginClient;
+ 	}
+
+	loginClient = loginClientList.stream()
+		.filter(client -> client.supports(provider.name()))
+		.findFirst()
+		.orElseThrow();
+
+	factoryCache.put(provider, loginClient);
+	return loginClient;
+   }
+}
+```
+
 ### ✅ 접근 지시자를 사용한 인증 클라이언트 외부 노출 방지
 
 ### ✅ 엔티티 대신 DTO 사용을 통한 모듈간 의존성 분리
