@@ -40,3 +40,6 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
     - [서킷 브레이커를 사용한 Redis 분산 캐시 환경의 가용성 확보](ㅁㅇㄴㄹㄴㅇㄹ)
   - AOP
     - [AOP 기반 장소 추가 로직 분리를 통한 코드 가독성 향상](ㅁㄴㄹㄴㅁㅇㄹ)
+  - Test
+    - [Test Fixtures를 통한 테스트 가독성 향상](ㅁㅇㄹㄴㅇㄹㄴ)
+    - [Spring 테스트 속도 최적화](ㅁㄴㅇㄹㄴㅇㅁㄹ)
