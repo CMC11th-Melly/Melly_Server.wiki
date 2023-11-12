@@ -29,10 +29,6 @@ Cache를 사용하기 위해서 다양한 전략이 존재합니다. 그중 Spri
 @Bean
 public CacheManager redisCacheManager(@Qualifier("redisCacheConnectionFactory") RedisConnectionFactory connectionFactory) {
 
-	RedisCacheConfiguration defaultConfig = RedisCacheConfiguration.defaultCacheConfig()
-		.serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(
-			new GenericJackson2JsonRedisSerializer(objectMapper())));
-
 	Map<String, RedisCacheConfiguration> redisCacheConfigMap = new HashMap<>();
     
         .... // 생략
@@ -102,11 +98,6 @@ public class CustomCacheManager implements CacheManager {
 	public Cache getCache(String name) {
 
 		return new CustomCache(delegate.getCache(name), circuitBreaker);
-	}
-
-	@Override
-	public Collection<String> getCacheNames() {
-		return delegate.getCacheNames();
 	}
 }
 ```
