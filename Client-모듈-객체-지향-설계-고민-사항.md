@@ -5,6 +5,11 @@
 
 ### ✅ Factory 객체를 사용한 인증 클라이언트 조회
 
+**전체 구성도**
+
+![dsfd drawio](https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/9ccfee01-73b5-4002-978b-5246ae53c1dd)
+
+
 OAuth 제공사별 통신 클라이언트를 유연하게 선택하기 위해 LoginClient라는 공통 인터페이스를 구현하도록 했습니다.
 - supports : 클라이언트가 어떤 OAuth 제공사인지 판별하는 메서드
 - getUserData : OAuth 제공사 리소스 서버에서 데이터를 받아오는 메서드
