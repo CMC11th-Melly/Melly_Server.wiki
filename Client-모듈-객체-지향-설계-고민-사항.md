@@ -59,7 +59,7 @@ public class LoginClientFactory {
 
 **개선 효과**
 
-해당 구조를 사용하면 차후 **FaceBookLoginClient**가 추가되더라도 사용하는 쪽(ex. OAuthService)의 코드는 변경될 일이 없습니다. Client를 자유롭게 추가할 수 있는 개방성과 사용하는 쪽의 코드를 수정하지 않아도 된다는 폐쇄성을 통해 객체지향 원칙의 **OCP(개방 폐쇄 원칙)**을 준수합니다. 
+해당 구조를 사용하면 차후 **FaceBookLoginClient**가 추가되더라도 사용하는 쪽(ex. OAuthService)의 코드는 변경될 일이 없습니다. Client를 자유롭게 추가할 수 있는 **개방성**과 사용하는 쪽의 코드를 수정하지 않아도 된다는 **폐쇄성**을 통해 객체지향 원칙의 **OCP**(개방 폐쇄 원칙)을 준수합니다. 
 
 코드 링크 : [OAuthService.java](https://github.com/CMC11th-Melly/Melly_Server/blob/develop/core/core-api/src/main/java/cmc/mellyserver/auth/OAuthService.java)
 ```java
