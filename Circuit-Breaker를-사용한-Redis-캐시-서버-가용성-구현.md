@@ -101,7 +101,7 @@ public class CustomCacheManager implements CacheManager {
 	}
 }
 ```
-CustomCache에서는 서킷 브레이커를 사용하여 캐시를 조회합니다. 예외가 발생하면 Fallback 메서드를 실행합니다. Spring Cache는 ValueWrapper 값으로 null을 반환하면 캐시가 적용된 실제 로직을 실행해서 DB 조회를 합니다.
+CustomCache에서는 서킷 브레이커를 사용하여 캐시를 조회합니다. 예외가 발생하면 Fallback 메서드를 실행합니다. Spring Cache는 ValueWrapper 값으로 null을 반환하면 cache miss로 판단 후 DB 조회를 진행합니다.
 
 코드 링크 : [CustomCache.java](https://github.com/CMC11th-Melly/Melly_Server/blob/a9d65fe8192c9f8007cbe2e8316abdbf781e60cf/core/core-api/src/main/java/cmc/mellyserver/config/cache/CustomCache.java)
 ```java
