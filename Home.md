@@ -40,4 +40,4 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - AOP
     - [AOP 기반 장소 추가 로직 분리를 통한 코드 가독성 향상](ㅁㄴㄹㄴㅁㅇㄹ)
   - Test
-    - [Test Fixtures를 통한 테스트 가독성 향상](ㅁㅇㄹㄴㅇㄹㄴ)
+    - [Test Fixtures를 통한 테스트 가독성 향상](https://github.com/CMC11th-Melly/Melly_Server/wiki/Test-Fixtures%EB%A5%BC-%ED%86%B5%ED%95%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B0%80%EB%8F%85%EC%84%B1-%ED%96%A5%EC%83%81)
