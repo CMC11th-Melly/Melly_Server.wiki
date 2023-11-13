@@ -46,7 +46,7 @@ Melly 서비스는 **리스트를 조회**해야 하는 기능이 많고, 모바
 
 No-Offset 기반 페이징을 적용하기 위해 Where절에서 클러스터링 인덱스인 memory_id로 범위를 좁히는 쿼리를 작성했습니다. 성능이 바로 최적화 될 것이라 생각했지만 **JOIN이 추가**되면서 예상치 못한 성능 저하가 발생했습니다. 하단의 실행 계획을 봤을때 **Using Temporary**와 **Using Filesort**가 발생하며 쿼리 성능을 저하시키는걸 알 수 있습니다.
 
-- No-Offset 적용 직후 쿼리
+**No-Offset 적용 직후 쿼리**
 
 ```sql
 SELECT title, tug.group_type
@@ -57,19 +57,19 @@ ORDER BY memory_id DESC
 LIMIT 10
 ```
 
-- No-Offset 적용 직후 실행 계획
+**No-Offset 적용 직후 실행 계획**
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/00457d6d-ad84-41c7-90f6-ea74625e476c">
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/00457d6d-ad84-41c7-90f6-ea74625e476c">
 
 
-- 페이징 쿼리를 실행했을때 소요 시간
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/bb60ef22-bbac-488f-95d2-bd163e2a12e9">
+**페이징 쿼리를 실행했을때 소요 시간**
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/bb60ef22-bbac-488f-95d2-bd163e2a12e9">
 
 해당 문제를 분석 결과 **정렬 기능을 쿼리에서 제외**하면 최적의 성능이 확보되는걸 확인했고, 한번에 조회하는 데이터가 10개라는 적은 숫자임을 고려하여 **어플리케이션 단에서 직접 정렬을 수행**하기로 결정했습니다.
 
 ### ✅ 최종 성능 개선 효과
 
-- 성능 개선 적용 후 어플리케이션 코드
+**성능 개선 적용 후 어플리케이션 코드**
 
 ```java
  public Slice<MemoryResponseDto> searchMemoryUserCreatedForMyPage(Long lastId, Pageable pageable, Long userId, GroupType groupType) {
@@ -108,7 +108,7 @@ LIMIT 10
 
 Group 테이블의 경우 **인덱스 풀스캔**, Memory 테이블의 경우 **레인지 스캔**이 발생하는걸 알 수 있습니다. 또한 Group 테이블 조회 시 **Using Temporary**와 **Using Filesort**가 제거된 것을 알 수 있습니다.
 
-- 쿼리에서 정렬 삭제 후 쿼리 시간
+**쿼리에서 정렬 삭제 후 쿼리 시간**
 
 <img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/b9efb93e-023f-45bb-9edd-cbde14e28380">
 
@@ -117,14 +117,14 @@ Group 테이블의 경우 **인덱스 풀스캔**, Memory 테이블의 경우 **
 
 **성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 20번)**
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4b035894-a0c5-4128-a669-12348e7fd823">
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/4b035894-a0c5-4128-a669-12348e7fd823">
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/dedd008c-d62b-48b9-aa08-db047cec0d83">
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/dedd008c-d62b-48b9-aa08-db047cec0d83">
 
 **성능 개선 후 페이징 처리 TPS 수치 (커서 위치 : 989999번)**
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/a174e1ce-ebcd-4fea-8383-3b5b5417a253">
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/a174e1ce-ebcd-4fea-8383-3b5b5417a253">
 
-<img width="800" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/3fcb6cc7-4c1c-464a-a003-920160d32e71">
+<img width="900" alt="스크린샷 2023-08-04 오후 10 56 12" src="https://github.com/CMC11th-Melly/Melly_Server/assets/82302520/3fcb6cc7-4c1c-464a-a003-920160d32e71">
 
 테스트 결과 데이터셋 처음과 마지막 모두에서 **130 TPS** 정도의 비슷한 성능을 이끌어낸 것을 알 수 있습니다. DB 쿼리에서 해결이 되지 않는다면 어플리케이션의 도움을 받는것도 좋은 방법이 될 수 있으므로 **다방면으로 해결방안을 찾아야 한다는걸** 느낄 수 있었습니다.
