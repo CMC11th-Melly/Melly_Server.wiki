@@ -46,8 +46,8 @@ public TokenResponseDto login(AuthLoginRequestDto authLoginRequestDto) {
     User user = checkEmail(authLoginRequestDto.getEmail()); .... (1)
     checkPassword(authLoginRequestDto.getPassword(), user.getPassword()); .... (2)
 
-    TokenDto tokenDto = tokenService.createToken(user); .... (3)
-    fcmTokenRepository.saveToken(user.getId().toString(), authLoginRequestDto.getFcmToken()); .... (4)
+    TokenDto tokenDto = tokenService.createToken(user);
+    fcmTokenRepository.saveToken(user.getId().toString(), authLoginRequestDto.getFcmToken());
 
     return TokenResponseDto.of(tokenDto.accessToken(), tokenDto.refreshToken().getToken());
 }
