@@ -8,15 +8,7 @@ Infra 디렉토리는 File, Mail, Notification 3개의 모듈로 세분화됩니
 
 ### ✅ Implementation
 
-**File 모듈**
-
-
-
-
-**Notification 모듈**
-
-
-**Mail 모듈**
+3가지 모듈 모두 같은 고민 사항에 초점을 두고 제작했기에 예시로 **Mail 모듈**을 분석합니다.
 
 Mail 기능은 외부 모듈과 소통하며 메일 전송 이외에 부가 로직을 처리할 수 있는 `EmailService`와 메일 전송 기능만을 수행하는 `EmailSendClient`로 구성되어 있습니다. EmailSendClient는 Java Mail 기반이 될 수도 있고 AWS SES 기반이 될 수도 있기에 인터페이스를 통해 다형성을 구현했습니다.
 
