@@ -59,7 +59,3 @@ void 사용자의_메모리가_하나이상_존재하는_장소들을_조회한�
 ### ✅ java-text-fixtures 플러그인 사용
 
 Gradle의 implementation을 사용해서 다른 모듈을 import하면 해당 모듈의 의존성을 Compile 타임에 사용할 수 있습니다. 프로덕션 코드는 import가 가능하지만 test 디렉토리의 코드는 import가 불가능합니다. 해당 문제를 해결하기 위해 `java-text-fixtures` 플러그인을 사용했습니다.
-
-
-
-### ✅ Result
