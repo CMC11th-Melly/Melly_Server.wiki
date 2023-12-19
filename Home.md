@@ -25,4 +25,4 @@ Java17, SpringBoot3.0, Spring Security, JPA, QueryDSL, MySQL, Redis, AWS EC2, AW
   - [System Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/System-Architecture)
   - [MySQL Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/MySQL-Architecture)
   - [Redis Architecture](https://github.com/CMC11th-Melly/Melly_Server/wiki/Redis-Architecture)
-  - [Techical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/%EA%B3%A0%EB%AF%BC-%EC%82%AC%ED%95%AD-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
+  - [Techical Issue](https://github.com/CMC11th-Melly/Melly_Server/wiki/Technical-Issue)
